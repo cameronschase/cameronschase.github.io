@@ -1,0 +1,7 @@
+# Found a security issue on this site? Thanks for reporting it.
+# Signal is end-to-end encrypted and preferred for anything sensitive.
+Contact: https://signal.cameronchase.net
+Contact: https://cameronchase.net/#contact
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cameronchase.net/.well-known/security.txt

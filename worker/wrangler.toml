@@ -1,0 +1,19 @@
+name = "cameronchase-site"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Run in front of the whole site once the cameronchase.net zone is on Cloudflare.
+routes = [
+  { pattern = "cameronchase.net/*", zone_name = "cameronchase.net" },
+  { pattern = "www.cameronchase.net/*", zone_name = "cameronchase.net" },
+]
+
+[vars]
+# Pages allowed to call /api/contact-email (the main site and the Brandeis mirror).
+ALLOWED_ORIGINS = "https://cameronchase.net,https://www.cs.brandeis.edu"
+# Hostnames reCAPTCHA may report for a solved checkbox.
+ALLOWED_HOSTNAMES = "cameronchase.net,www.cs.brandeis.edu"
+
+# Secrets, set once from this folder (values are never committed):
+#   npx wrangler secret put RECAPTCHA_SECRET
+#   npx wrangler secret put CONTACT_EMAIL

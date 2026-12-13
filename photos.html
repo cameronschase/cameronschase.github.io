@@ -16,177 +16,151 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://cameronchase.net/images/og.jpg">
 <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="photos.css">
-<script>
-  (function(){
-    var t = localStorage.getItem('theme');
-    if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
+<link rel="stylesheet" href="style.css">
+<script src="theme-init.js"></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="hide-sm">&larr; Home</a>
-  <a href="index.html#about" class="hide-sm">About</a>
-  <a href="index.html#work" class="hide-sm">Work</a>
-  <a href="index.html#projects">Projects</a>
-  <a href="index.html#goals">Future</a>
-  <a href="research.html">Research</a>
-  <a href="photos.html" class="hide-sm">Photos</a>
-  <a href="index.html#contact" class="cta">Contact Me</a>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle light/dark mode"><span class="knob"></span></button>
-</nav>
-
-<header class="hero">
-  <div class="container">
-    <div class="crumb"><a href="index.html">Home</a> / Photos</div>
-    <h1 class="title">
-      The <em>scrapbook</em>.
-    </h1>
-    <p class="lede">
-      Loose collection of <em>recent moments</em> — chess wins, ski days,
-      the occasional guitar, math at the board, and whatever else doesn't fit
-      back on the home page. Click any photo to see it bigger.
-    </p>
-
-    <div class="filters">
-      <span class="lbl">Filter ></span>
-      <button class="filter active" data-cat="all">All</button>
-      <button class="filter" data-cat="chess">&#9819; Chess</button>
-      <button class="filter" data-cat="ski">&#9975; Skiing</button>
-      <button class="filter" data-cat="music">&#9834; Music</button>
-      <button class="filter" data-cat="math">&sum; Math</button>
-      <button class="filter" data-cat="campus">&#8962; Campus</button>
-    </div>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="site-name" href="index.html">Cameron Chase</a>
+    <nav aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Experience</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="research.html">Research</a>
+      <a href="photos.html" aria-current="page">Photos</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+    </nav>
   </div>
 </header>
 
-<div class="container">
+<main>
+
+<section class="wrap intro no-photo">
+  <div class="intro-head">
+    <h1>Scrapbook</h1>
+  </div>
+  <div class="intro-body">
+    <p class="lead">
+      Loose collection of recent moments: chess wins, ski days,
+      the occasional guitar, math at the board, and whatever else doesn't fit
+      back on the home page. Click any photo to see it bigger.
+    </p>
+  </div>
+</section>
+
+<div class="wrap photos-wrap">
+  <div class="filters" role="group" aria-label="Filter photos">
+    <button class="filter active" type="button" data-cat="all">All</button>
+    <button class="filter" type="button" data-cat="chess">Chess</button>
+    <button class="filter" type="button" data-cat="ski">Skiing</button>
+    <button class="filter" type="button" data-cat="music">Music</button>
+    <button class="filter" type="button" data-cat="math">Math</button>
+    <button class="filter" type="button" data-cat="campus">Campus</button>
+  </div>
+
   <div class="gallery" id="gallery">
     <figure class="polaroid square" data-cat="chess">
-      <img class="ph" src="images/scrapbook/Chess 1.webp" alt="Chess tournament" loading="lazy">
-      <div class="caption">Focusing</div>
-      <div class="meta">Chess Club &middot; '25</div>
+      <img src="images/scrapbook/Chess 1.webp" alt="Chess tournament" loading="lazy">
+      <figcaption>Focusing <span class="meta">Chess Club · '25</span></figcaption>
     </figure>
     <figure class="polaroid tall" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 1.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Vacation Skiing</div>
-      <div class="meta">Loon Mountain &middot; '26</div>
+      <img src="images/scrapbook/Ski 1.webp" alt="Skiing" loading="lazy">
+      <figcaption>Vacation Skiing <span class="meta">Loon Mountain · '26</span></figcaption>
     </figure>
     <figure class="polaroid wide" data-cat="campus">
-      <img class="ph" src="images/scrapbook/Trivia 1.webp" alt="Trivia Night" loading="lazy">
-      <div class="caption">Trivia Night Win</div>
-      <div class="meta">Thursday Trivia · '26</div>
+      <img src="images/scrapbook/Trivia 1.webp" alt="Trivia Night" loading="lazy">
+      <figcaption>Trivia Night Win <span class="meta">Thursday Trivia · '26</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="music">
-      <img class="ph" src="images/scrapbook/Guitar 1.webp" alt="Guitar" loading="lazy">
-      <div class="caption">Summer Guitarist</div>
-      <div class="meta">Brandeis · '25</div>
+      <img src="images/scrapbook/Guitar 1.webp" alt="Guitar" loading="lazy">
+      <figcaption>Summer Guitarist <span class="meta">Brandeis · '25</span></figcaption>
     </figure>
     <figure class="polaroid square">
-      <img class="ph" src="images/scrapbook/Summer 2.webp" alt="Ice Cream" loading="lazy">
-      <div class="caption">Cooling Off</div>
-      <div class="meta">Burlington · '25</div>
+      <img src="images/scrapbook/Summer 2.webp" alt="Ice Cream" loading="lazy">
+      <figcaption>Cooling Off <span class="meta">Burlington · '25</span></figcaption>
     </figure>
     <figure class="polaroid tall" data-cat="math">
-      <img class="ph" src="images/scrapbook/Math 1.webp" alt="Math at the board" loading="lazy">
-      <div class="caption">&pi;&mu;&epsilon; Induction Ceremony</div>
-      <div class="meta">Brandeis · '26</div>
+      <img src="images/scrapbook/Math 1.webp" alt="Math at the board" loading="lazy">
+      <figcaption>&pi;&mu;&epsilon; Induction Ceremony <span class="meta">Brandeis · '26</span></figcaption>
     </figure>
     <figure class="polaroid tall" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 2.webp" alt="Skiing" loading="lazy">
-      <div class="caption">First Chair</div>
-      <div class="meta">Loon Mountain &middot; '26</div>
+      <img src="images/scrapbook/Ski 2.webp" alt="Skiing" loading="lazy">
+      <figcaption>First Chair <span class="meta">Loon Mountain · '26</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="chess">
-      <img class="ph" src="images/scrapbook/Chess 2.webp" alt="Chess" loading="lazy">
-      <div class="caption">Family Weekend</div>
-      <div class="meta">Brandeis · '25</div>
+      <img src="images/scrapbook/Chess 2.webp" alt="Chess" loading="lazy">
+      <figcaption>Family Weekend <span class="meta">Brandeis · '25</span></figcaption>
     </figure>
     <figure class="polaroid wide">
-      <img class="ph" src="images/scrapbook/Hike 1.webp" alt="Hike" loading="lazy">
-      <div class="caption">Hiking</div>
-      <div class="meta">Mount Monadnock &middot; '25</div>
+      <img src="images/scrapbook/Hike 1.webp" alt="Hike" loading="lazy">
+      <figcaption>Hiking <span class="meta">Mount Monadnock · '25</span></figcaption>
     </figure>
     <figure class="polaroid wide" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 8.webp" alt="Skiing" loading="lazy">
-      <div class="caption">First Day of the Season</div>
-      <div class="meta">Stowe Mountain &middot; '24</div>
+      <img src="images/scrapbook/Ski 8.webp" alt="Skiing" loading="lazy">
+      <figcaption>First Day of the Season <span class="meta">Stowe Mountain · '24</span></figcaption>
     </figure>
     <figure class="polaroid tall" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 3.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Powder Day</div>
-      <div class="meta">Mt. Sunapee &middot; '25</div>
+      <img src="images/scrapbook/Ski 3.webp" alt="Skiing" loading="lazy">
+      <figcaption>Powder Day <span class="meta">Mt. Sunapee · '25</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="chess">
-      <img class="ph" src="images/scrapbook/Chess 3.webp" alt="Chess" loading="lazy">
-      <div class="caption">Picturesque</div>
-      <div class="meta">Chess Club &middot; '25</div>
+      <img src="images/scrapbook/Chess 3.webp" alt="Chess" loading="lazy">
+      <figcaption>Picturesque <span class="meta">Chess Club · '25</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="chess">
-      <img class="ph" src="images/scrapbook/Chess 4.webp" alt="Chess" loading="lazy">
-      <div class="caption">Tournament Placings</div>
-      <div class="meta">Boston College &middot; '25</div>
+      <img src="images/scrapbook/Chess 4.webp" alt="Chess" loading="lazy">
+      <figcaption>Tournament Placings <span class="meta">Boston College · '25</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="campus">
-      <img class="ph" src="images/scrapbook/Pool 1.webp" alt="pool" loading="lazy">
-      <div class="caption">Hitting the Billiards</div>
-      <div class="meta">Brandeis &middot; '24</div>
+      <img src="images/scrapbook/Pool 1.webp" alt="pool" loading="lazy">
+      <figcaption>Hitting the Billiards <span class="meta">Brandeis · '24</span></figcaption>
     </figure>
     <figure class="polaroid tall" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 4.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Spring Fun</div>
-      <div class="meta">Wachusett Mountain &middot; '24</div>
+      <img src="images/scrapbook/Ski 4.webp" alt="Skiing" loading="lazy">
+      <figcaption>Spring Fun <span class="meta">Wachusett Mountain · '24</span></figcaption>
     </figure>
     <figure class="polaroid tall" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 5.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Two Roads Diverged in a Wood</div>
-      <div class="meta">Crotched Mountain &middot; '25</div>
+      <img src="images/scrapbook/Ski 5.webp" alt="Skiing" loading="lazy">
+      <figcaption>Two Roads Diverged in a Wood <span class="meta">Crotched Mountain · '25</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 6.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Peak</div>
-      <div class="meta">Loon Mountain &middot; '26</div>
+      <img src="images/scrapbook/Ski 6.webp" alt="Skiing" loading="lazy">
+      <figcaption>Peak <span class="meta">Loon Mountain · '26</span></figcaption>
     </figure>
     <figure class="polaroid wide" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 7.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Après Shenanigans</div>
-      <div class="meta">Pat's Peak &middot; '25</div>
+      <img src="images/scrapbook/Ski 7.webp" alt="Skiing" loading="lazy">
+      <figcaption>Après Shenanigans <span class="meta">Pat's Peak · '25</span></figcaption>
     </figure>
     <figure class="polaroid tall">
-      <img class="ph" src="images/scrapbook/Summer 1.webp" alt="Summer" loading="lazy">
-      <div class="caption">Summer</div>
-      <div class="meta">Chestnut Hill &middot; '25</div>
+      <img src="images/scrapbook/Summer 1.webp" alt="Summer" loading="lazy">
+      <figcaption>Summer <span class="meta">Chestnut Hill · '25</span></figcaption>
     </figure>
     <figure class="polaroid square" data-cat="ski">
-      <img class="ph" src="images/scrapbook/Ski 9.webp" alt="Skiing" loading="lazy">
-      <div class="caption">Glades</div>
-      <div class="meta">Mount Sunapee &middot; '26</div>
+      <img src="images/scrapbook/Ski 9.webp" alt="Skiing" loading="lazy">
+      <figcaption>Glades <span class="meta">Mount Sunapee · '26</span></figcaption>
     </figure>
   </div>
-  <div class="empty" id="empty">no photos in this filter — yet.</div>
+  <div class="empty" id="empty">No photos in this category yet.</div>
 </div>
 
-<div class="lightbox" id="lightbox">
-  <div class="frame" id="frame">
-    <img class="ph" id="lb-ph" alt="">
-    <div class="caption" id="lb-cap"></div>
-  </div>
-  <div class="close" id="close">&times;</div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lb-ph" alt="">
+  <div class="caption" id="lb-cap"></div>
+  <button class="overlay-close" id="close" type="button" aria-label="Close">&times;</button>
 </div>
 
-<footer>
-  <div class="container row">
+<footer class="site-footer">
+  <div class="wrap">
     <span>&copy; 2026 Cameron Chase · <a href="index.html">Home</a></span>
     <span><a href="https://github.com/cameronschase">GitHub</a> · <a href="https://www.linkedin.com/in/cameronschase/">LinkedIn</a></span>
   </div>
 </footer>
 
-<script src="photos.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

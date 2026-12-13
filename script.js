@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────
    Cameron Chase — site script
-   Shared by index.html and photos.html
+   Shared by index.html, research.html and photos.html
    Each block is guarded so it only runs on the page
    that has its corresponding markup.
    ───────────────────────────────────────────────────── */
@@ -25,7 +25,8 @@
      Floating ♞ that follows your cursor while hovering
      anything chess-related. */
   const knight = document.getElementById('knight');
-  if (knight) {
+  // only on devices with a real pointer; on phones there's nothing to follow
+  if (knight && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const triggers = document.querySelectorAll('.chess, [href*="chess"], .ec h3 a[href*="deis"]');
     let mx = 0, my = 0, kx = 0, ky = 0;
 
@@ -108,19 +109,11 @@
 
     polaroids.forEach(it => {
       it.addEventListener('click', () => {
-        const ph  = it.querySelector('.ph');
         const img = it.querySelector('img');
-        const cap = it.querySelector('.caption').textContent;
-
-        // copy the visual into the lightbox — works for both placeholder and real <img>
-        if (img) {
-          lbPh.innerHTML = `<img src="${img.src}" alt="${img.alt || ''}" style="width:100%;height:100%;object-fit:cover">`;
-          lbPh.style.background = 'transparent';
-        } else if (ph) {
-          lbPh.innerHTML = ph.innerHTML;
-          lbPh.style.background = getComputedStyle(ph).background;
-          lbPh.style.color      = getComputedStyle(ph).color;
-        }
+        // caption text without the trailing place/year meta
+        const cap = it.querySelector('figcaption').firstChild.textContent.trim();
+        lbPh.src = img.src;
+        lbPh.alt = img.alt;
         lbCap.textContent = cap;
         lb.classList.add('show');
       });
@@ -132,23 +125,44 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
   }
 
-  /* ─── HOME: reCAPTCHA gate ───────────────────────────
-     Any link with data-gated (résumé, email) is intercepted:
-     we pop the captcha modal, and only run the original
-     action once the checkbox is solved. */
+  /* ─── reCAPTCHA gate (home + research) ───────────────
+     Links with data-gated are intercepted and open the captcha
+     modal.
+     - data-reveal="email": the address is NOT in the page. Once
+       the checkbox is solved, the token goes to the Cloudflare
+       Worker (gate's data-endpoint), which verifies it with
+       Google and only then returns the address.
+     - data-href (résumé): followed once the checkbox is solved.
+       This one is only a speed bump; the file itself is public. */
   const gate = document.getElementById('captchaGate');
   if (gate) {
     const box       = document.getElementById('captchaBox');
+    const msg       = document.getElementById('captchaMsg');
+    const result    = document.getElementById('captchaResult');
     const closeGate = document.getElementById('captchaClose');
+    const endpoint  = gate.dataset.endpoint;
+    const promptText = msg.textContent;
     let widgetId    = null;   // grecaptcha widget handle, rendered lazily
-    let pending     = null;   // the <a> the visitor clicked
+    let pending     = null;   // the link the visitor clicked
+    let email       = null;   // remembered after one successful check
 
-    const open  = () => gate.classList.add('show');
-    const close = () => { gate.classList.remove('show'); pending = null; };
+    const resetWidget = () => {
+      if (window.grecaptcha && widgetId !== null) grecaptcha.reset(widgetId);
+    };
+    const open = () => { gate.classList.add('show'); gate.setAttribute('aria-hidden', 'false'); };
+    const close = () => {
+      gate.classList.remove('show');
+      gate.setAttribute('aria-hidden', 'true');
+      pending = null;
+      resetWidget();
+      msg.textContent = promptText;
+      box.hidden = false;
+      result.hidden = true;
+      result.replaceChildren();
+    };
 
-    // Run the link the visitor originally clicked. The real URL
-    // lives in data-href (never in href) so middle-click,
-    // Ctrl/Cmd-click and "open in new tab" have nothing to open.
+    // Follow a data-href link. The URL lives in data-href (never in
+    // href) so middle-click / "open in new tab" have nothing to open.
     const proceed = (link) => {
       const url = link.dataset.href;
       if (!url) return;
@@ -161,12 +175,46 @@
       a.remove();
     };
 
-    // Called by reCAPTCHA when the checkbox is solved.
-    window.onCaptchaPass = () => {
+    // Show the address in the modal as a mailto: link (built with
+    // DOM methods, never innerHTML).
+    const showEmail = (addr) => {
+      box.hidden = true;
+      msg.textContent = 'Thanks! Here you go:';
+      const a = document.createElement('a');
+      a.href = 'mailto:' + addr;
+      a.textContent = addr;
+      result.replaceChildren(a);
+      result.hidden = false;
+      a.focus();
+    };
+
+    const fetchEmail = async (token) => {
+      msg.textContent = 'Checking…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+          credentials: 'omit',
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (typeof data.email !== 'string') throw new Error('bad response');
+        email = data.email;
+        showEmail(email);
+      } catch (err) {
+        msg.textContent = "That didn't work. Please try the checkbox again.";
+        resetWidget();
+      }
+    };
+
+    // Called by reCAPTCHA with a one-time token when the checkbox is solved.
+    const onPass = (token) => {
       const link = pending;
+      if (!link) return;
+      if (link.dataset.reveal === 'email') { fetchEmail(token); return; }
       close();
-      if (window.grecaptcha && widgetId !== null) grecaptcha.reset(widgetId);
-      if (link) proceed(link);
+      proceed(link);
     };
 
     // Render the widget the first time the modal opens (it needs
@@ -176,12 +224,29 @@
       if (!window.grecaptcha || !grecaptcha.render) { setTimeout(renderWidget, 150); return; }
       widgetId = grecaptcha.render(box, {
         sitekey:  box.dataset.sitekey,
-        callback: 'onCaptchaPass',
+        callback: onPass,
         theme:    document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
       });
     };
 
-    const trigger = (link) => { pending = link; open(); renderWidget(); };
+    // Load Google's reCAPTCHA script on first use instead of on every
+    // page view; renderWidget() above polls until it's ready.
+    const loadRecaptcha = () => {
+      if (document.getElementById('recaptchaScript')) return;
+      const s = document.createElement('script');
+      s.id = 'recaptchaScript';
+      s.src = 'https://www.google.com/recaptcha/api.js';
+      s.async = true;
+      document.head.appendChild(s);
+    };
+
+    const trigger = (link) => {
+      pending = link;
+      open();
+      if (link.dataset.reveal === 'email' && email) { showEmail(email); return; }
+      loadRecaptcha();
+      renderWidget();
+    };
 
     document.querySelectorAll('[data-gated]').forEach(link => {
       link.addEventListener('click', e => { e.preventDefault(); trigger(link); });
@@ -193,7 +258,7 @@
 
     closeGate.addEventListener('click', close);
     gate.addEventListener('click', e => { if (e.target === gate) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && gate.classList.contains('show')) close(); });
   }
 
 })();

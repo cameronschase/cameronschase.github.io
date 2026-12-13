@@ -3,3 +3,6 @@
 .serena/
 deploy-brandeis.sh
 _config.yml
+worker/node_modules/
+worker/.wrangler/
+.dev.vars
