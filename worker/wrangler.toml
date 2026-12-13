@@ -6,6 +6,9 @@ compatibility_date = "2026-12-01"
 routes = [
   { pattern = "cameronchase.net/*", zone_name = "cameronchase.net" },
   { pattern = "www.cameronchase.net/*", zone_name = "cameronchase.net" },
+  # Signal/PGP contact page (separate GitHub Pages repo): headers only;
+  # nothing there calls the email API.
+  { pattern = "signal.cameronchase.net/*", zone_name = "cameronchase.net" },
 ]
 
 [vars]
