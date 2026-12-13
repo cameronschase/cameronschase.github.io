@@ -16,7 +16,8 @@
  *   ALLOWED_HOSTNAMES  comma-separated hostnames reCAPTCHA must report
  *
  * The Brandeis mirror sets the same headers in its .htaccess
- * (deploy-brandeis.sh). Keep the two lists in sync.
+ * (deploy-brandeis.sh). Keep the two lists in sync. (Only this copy allows
+ * Cloudflare's analytics beacon; the Brandeis mirror isn't behind Cloudflare.)
  */
 
 export const API_PATH = '/api/contact-email';
@@ -24,7 +25,9 @@ const SITEVERIFY = 'https://www.google.com/recaptcha/api/siteverify';
 
 export const CSP = [
   "default-src 'none'",
-  "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
+  // Cloudflare Web Analytics injects its beacon on every proxied page;
+  // it reports to /cdn-cgi/rum on this origin, covered by connect-src 'self'
+  "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://static.cloudflareinsights.com",
   "style-src 'self'",
   "img-src 'self'",
   // per Google's reCAPTCHA FAQ: script-src, frame-src and connect-src entries
