@@ -41,6 +41,26 @@ export const CSP = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+// The COSI 116A group project (a separate GitHub Pages repo served under this
+// domain) needs three things the site-wide policy forbids: d3.csv builds its
+// row objects with new Function ('unsafe-eval'), the page has inline style=""
+// attributes, and it embeds an MP4 demo video. Loosened for that path only.
+export const PROJECT_PREFIX = '/COSI116A-Group2-Final-Project/';
+export const PROJECT_CSP = [
+  "default-src 'none'",
+  "script-src 'self' 'unsafe-eval' https://static.cloudflareinsights.com",
+  "style-src 'self'",
+  "style-src-attr 'unsafe-inline'",
+  "img-src 'self' data:",
+  "media-src 'self'",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 export const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Content-Security-Policy': CSP,
@@ -54,9 +74,10 @@ export const SECURITY_HEADERS = {
 
 const list = (v) => (v || '').split(',').map((s) => s.trim()).filter(Boolean);
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, csp = CSP) {
   const res = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  res.headers.set('Content-Security-Policy', csp);
   return res;
 }
 
@@ -132,7 +153,8 @@ export default {
     if (url.pathname === API_PATH) return handleContactEmail(request, env);
     // Pass through to GitHub Pages (a Worker's fetch to its own route
     // goes to the origin, not back into the Worker).
-    const res = withSecurityHeaders(await fetch(request));
+    const csp = url.pathname.startsWith(PROJECT_PREFIX) ? PROJECT_CSP : CSP;
+    const res = withSecurityHeaders(await fetch(request), csp);
     // GitHub Pages sends "Access-Control-Allow-Origin: *" on everything;
     // no page needs to be readable cross-origin.
     res.headers.delete('Access-Control-Allow-Origin');

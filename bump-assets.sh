@@ -8,6 +8,6 @@ cd "$(dirname "$0")"
 for asset in style.css script.js theme-init.js; do
   hash=$(shasum -a 1 "$asset" | cut -c1-8)
   pattern=$(printf '%s' "$asset" | sed 's/[.]/\\./g')
-  sed -i '' -E "s#(href|src)=\"${pattern}(\?v=[0-9a-f]+)?\"#\\1=\"${asset}?v=${hash}\"#g" index.html research.html photos.html
+  sed -i '' -E "s#(href|src)=\"${pattern}(\?v=[0-9a-f]+)?\"#\\1=\"${asset}?v=${hash}\"#g" index.html research.html projects.html photos.html
   echo "  $asset -> ?v=$hash"
 done

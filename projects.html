@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects - Cameron Chase</title>
+<meta name="description" content="Projects by Cameron Chase: an interactive visualization of UN poverty and education goals, a chess engine, a Discord bot, and this website.">
+<meta name="author" content="Cameron Chase">
+<link rel="canonical" href="https://cameronchase.net/projects.html">
+
+<!-- Cards for querying -->
+<meta property="og:title" content="Projects · Cameron Chase">
+<meta property="og:description" content="A data visualization of the UN SDGs, a chess engine, a Discord bot, and this website.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://cameronchase.net/projects.html">
+<meta property="og:site_name" content="Cameron Chase">
+<meta property="og:image" content="https://cameronchase.net/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Cameron Chase">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Projects · Cameron Chase">
+<meta name="twitter:description" content="A data visualization of the UN SDGs, a chess engine, a Discord bot, and this website.">
+<meta name="twitter:image" content="https://cameronchase.net/images/og.jpg">
+
+<link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+<link rel="stylesheet" href="style.css?v=e9abbc6d">
+<script src="theme-init.js?v=646000c8"></script>
+</head>
+<body>
+
+<div class="knight" id="knight" aria-hidden="true">&#9822;</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="site-name" href="index.html">Cameron Chase</a>
+    <nav aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Experience</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="research.html">Research</a>
+      <a href="photos.html">Photos</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap intro no-photo">
+  <div class="intro-head">
+    <h1>Projects</h1>
+    <p class="subtitle">Course Work · Personal Projects · Code on <a href="https://github.com/cameronschase" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="intro-body">
+    <p class="lead">
+      Things I've built in and outside of class: an interactive visualization of two UN development goals,
+      a chess engine with my own evaluation heuristics, a Discord bot, and the site you're on right now.
+    </p>
+  </div>
+</section>
+
+<!-- ── GROUP PROJECT ── -->
+<section id="sdg" class="wrap section">
+  <h2>Course Project</h2>
+  <article class="project-feature">
+    <a class="project-shot" href="COSI116A-Group2-Final-Project/">
+      <img src="images/projects/sdg-scatterplot.webp" width="1200" height="912" loading="lazy"
+           alt="Quadrant scatterplot of countries' yearly trend in extreme poverty against upper-secondary completion, with notable countries such as China, Uzbekistan and Zimbabwe labeled">
+    </a>
+    <div class="entry-head">
+      <h3>Poverty and Education Progress in the UN SDGs</h3>
+      <span class="when">Fall 2026</span>
+    </div>
+    <p class="entry-sub">COSI 116A: Information Visualization · Professor Dylan Cashman <br>
+    Cameron Chase · Zahira Ramirez Caceres · Gianna Crisha Saludo · Ashenaffi Yacob-Haliso</p>
+    <p>
+      The UN reports progress on its Sustainable Development Goals one goal at a time, which hides where two goals
+      move together and where they diverge. Our team built an interactive visualization that places each country's
+      yearly trend on Goal 1 (No Poverty) against its trend on Goal 4 (Quality Education), to show which
+      countries are reducing extreme poverty and raising upper-secondary completion at the same time, which are
+      progressing on only one, and which on neither.
+    </p>
+    <p>
+      Each trend is the least-squares slope through a country's surveys from 2000 to 2025, in percentage points per
+      year. A quadrant scatterplot, a choropleth world map, and a trajectory panel of each country's survey history are
+      linked by brushing, so a selection in one view highlights in all three. Threshold sliders let the reader decide
+      how fast a country must improve to count as improving, and a "Where does your country fit?" panel compares one
+      country with its region and points to organizations working on the goal it lags on. The views are built with
+      D3, and the data comes from the UN SDG Global Database through a Python preprocessing pipeline.
+    </p>
+    <p>
+      My part: I set up the repository and the first pass of the data processing, connected the trajectory panel to
+      the other views, added the numbered annotations for notable countries and outliers and the map's zoom buttons,
+      wrote the Motivation, Visualization explanation, and Design Process sections, and updated the demo video. I also
+      host the project on this site. Built with Zahira Ramirez Caceres, Gianna Crisha Saludo, and Ashenaffi
+      Yacob-Haliso.
+    </p>
+    <p class="tags">D3.js · JavaScript · Python · pandas · Data Visualization</p>
+    <p class="project-links">
+      <a class="button primary" href="COSI116A-Group2-Final-Project/">Open the Visualization</a>
+      <a class="button" href="https://github.com/cameronschase/COSI116A-Group2-Final-Project" target="_blank" rel="noopener">Source on GitHub</a>
+    </p>
+  </article>
+</section>
+
+<!-- ── PERSONAL PROJECTS ── -->
+<section id="personal" class="wrap section">
+  <h2>Personal Projects</h2>
+
+  <article class="entry">
+    <div class="entry-head">
+      <h3><a href="https://github.com/cameronschase/camchess" target="_blank" rel="noopener">Cam Chess</a></h3>
+      <span class="when">Python</span>
+    </div>
+    <p class="entry-sub">A desktop chess app with an engine I built</p>
+    <p>
+      You play against a minimax engine with alpha-beta pruning that searches three plies by default. It tries the
+      most promising moves first so pruning cuts more of the tree, and it caches positions it has already scored. The
+      evaluation adds up material and piece-square tables, with a few of my own idiosyncrasies: following Bobby Fischer,
+      a bishop is worth 3.25 pawns and a knight 3. The Tkinter interface borrows from the Chess.com and Lichess layouts,
+      with an evaluation bar that updates as you play, a move history you can step back through, and a board you can
+      flip. The engine searches on a separate thread so the board stays responsive while it thinks.
+    </p>
+    <p class="tags">Python · Algorithms</p>
+  </article>
+
+  <article class="entry">
+    <div class="entry-head">
+      <h3><a href="https://github.com/cameronschase/CyborgCammy" target="_blank" rel="noopener">Cyborg Cammy</a></h3>
+      <span class="when">JavaScript</span>
+    </div>
+    <p class="entry-sub">A moderation and music bot for Discord</p>
+    <p>
+      Moderators can ban, kick, time out, and bulk-clear messages, add to a filtered-word list from chat, and change
+      the bot's command prefix, each gated on the matching Discord permission. For everyone else it tells jokes,
+      reports member and channel counts, and plays music in voice channels with a queue, skip, and shuffle. Songs are
+      found through the YouTube Data API with a heuristic that passes over remixes, and searches are cached for six
+      hours.
+    </p>
+    <p class="tags">JavaScript · Node.js</p>
+  </article>
+
+  <article class="entry">
+    <div class="entry-head">
+      <h3><a href="https://github.com/cameronschase/cameronschase.github.io" target="_blank" rel="noopener">This Website</a></h3>
+      <span class="when">HTML · CSS · JS</span>
+    </div>
+    <p class="entry-sub">Hand-written, no framework</p>
+    <p>
+      The pages are plain HTML, CSS, and JavaScript on GitHub Pages. Because GitHub Pages can't set response headers,
+      a Cloudflare Worker in front of it adds HSTS, a strict Content Security Policy with no inline scripts or styles,
+      and the other standard security headers. My email address isn't in the page source: the Worker reveals it only
+      after verifying a reCAPTCHA with Google on the server side. There's also a dark mode, a
+      <a href="https://signal.cameronchase.net">page for reaching me securely</a> over Signal or PGP, and a
+      <a href=".well-known/security.txt">security.txt</a>.
+    </p>
+    <p class="tags">HTML · CSS · JavaScript · Cloudflare Workers · Web Security</p>
+  </article>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Cameron Chase</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+
+<script src="script.js?v=9c02c4fc" defer></script>
+</body>
+</html>

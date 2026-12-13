@@ -121,6 +121,18 @@ test('pages are proxied with security headers added', async () => {
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), null);
 });
 
+test('only the group project path gets the looser CSP', async () => {
+  const { CSP, PROJECT_CSP } = await import('../src/index.js');
+  const project = await worker.fetch(new Request('https://cameronchase.net/COSI116A-Group2-Final-Project/'), env);
+  assert.equal(project.headers.get('Content-Security-Policy'), PROJECT_CSP);
+  assert.equal(project.headers.get('X-Frame-Options'), 'DENY');
+  for (const p of ['/research.html', '/COSI116A-Group2-Final-Project-evil/', '/x/COSI116A-Group2-Final-Project/']) {
+    const res = await worker.fetch(new Request('https://cameronchase.net' + p), env);
+    assert.equal(res.headers.get('Content-Security-Policy'), CSP, p);
+  }
+  assert.ok(!CSP.includes('unsafe'));
+});
+
 test('plain HTTP is redirected to HTTPS, path and query kept, origin never called', async () => {
   for (const u of ['http://cameronchase.net/research.html?x=1', 'http://cameronchase.net' + API_PATH]) {
     const res = await worker.fetch(new Request(u, { method: 'GET' }), env);
