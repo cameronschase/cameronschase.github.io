@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research · Cameron Chase</title>
-<meta name="description" content="Cameron Chase's research — undergraduate work in web and network security at the Securitas eX Machina Cybersecurity Research Lab, Brandeis University.">
+<title>Research - Cameron Chase</title>
+<meta name="description" content="Cameron Chase's research — undergraduate work in web and network security at the Security and Privacy Lab, Brandeis University.">
 <meta name="author" content="Cameron Chase">
 <link rel="canonical" href="https://cameronchase.net/research.html">
 
 <!-- Cards for querying -->
 <meta property="og:title" content="Research · Cameron Chase">
-<meta property="og:description" content="Undergraduate research in web & network security at the Securitas eX Machina Cybersecurity Research Lab, Brandeis University.">
+<meta property="og:description" content="Undergraduate research in web & network security at the Security and Privacy Lab, Brandeis University.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://cameronchase.net/research.html">
 <meta property="og:site_name" content="Cameron Chase">
@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://cameronchase.net/images/og.jpg">
 
 <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
-<link rel="stylesheet" href="style.css?v=638bb17e">
+<link rel="stylesheet" href="style.css?v=71eb40df">
 <script src="theme-init.js?v=646000c8"></script>
 </head>
 <body>
@@ -51,13 +51,16 @@
 <section class="wrap intro no-photo">
   <div class="intro-head">
     <h1>Research</h1>
-    <p class="subtitle">Securitas eX Machina Lab · Brandeis University · Web &amp; Network Security</p>
+    <p class="subtitle">Security and Privacy Lab · Brandeis University · Web &amp; Network Security</p>
   </div>
   <div class="intro-body">
     <p class="lead">
-      I study how the modern web and the networks beneath it can be attacked, and how to make them
-      safer. My work centers on web and network security: evaluating real-world systems, finding where they break,
-      and building defenses that can mitigate common and even novel attack vectors.
+      Third-party code runs inside platforms that weren't designed to host it. A messaging client launches
+      web applications, a browser loads extensions, and an AI agent acts on a user's behalf with the user's
+      credentials. Each inherits a trust model built for a different arrangement, and the gap between the host's
+      security assumptions and the third-party code's behavior is where authentication fails. I study where those
+      inherited trust models break, how to detect when attackers exploit them, and how cryptographic protections
+      must adapt as a result.
     </p>
   </div>
 </section>
@@ -68,22 +71,23 @@
   <div class="two-col">
     <div>
       <p>
-        My research sits at the intersection of <strong>cybersecurity</strong> and the
-        <strong>systems</strong> that run the internet. I'm drawn to problems where hands-on evaluation
-        and measurement are required to study software vulnerabilities.
+        I was drawn to security research because it tests whether systems behave the way their designs and
+        documentation claim. My work focuses on <strong>measurement</strong>: observing deployed systems directly and
+        building my own instruments when prior tools don't fit.
       </p>
       <p>
-        Right now I'm focused on <strong>web security</strong> and <strong>network security</strong>,
-        studying browsers, protocols, and the trust models assumed by today's infrastructure. I bring an
-        applied math background to the work, which shapes how I think about modeling threats and reasoning about
-        guarantees.
+        My second major in <strong>Applied Mathematics</strong> shapes how I approach detection. Implementing
+        low-rank matrix completion showed me how raising a model's rank from 2 to 50
+        drove its training error nearly to zero while its error on unseen data worsened. Low-rank network anomaly
+        detectors face the same tradeoff between false alarms and missed attacks, and that tradeoff is central to the
+        detection work I want to pursue.
       </p>
     </div>
     <dl class="kv stacked">
-      <dt>Areas of interest</dt>
+      <dt>Areas of Interest</dt>
       <dd>Web Security, Applied Cryptography, Network Security, Browser Security &amp; Fingerprinting, Privacy &amp; PII Leakage, Systems Security, Applied Machine Learning</dd>
-      <dt>Methods &amp; tools</dt>
-      <dd>Python, Frida, JavaScript, Shell, Wireshark, Mitmproxy, Data Analysis, LaTeX</dd>
+      <dt>Methods &amp; Tools</dt>
+      <dd>Python, Java, JavaScript, TypeScript, Frida, Wireshark, Mitmproxy, Chrome DevTools Protocol, SQL, DuckDB, Matplotlib, FingerprintJS, Playwright, Reverse Engineering (jadx), <span class="latex" role="img" aria-label="LaTeX">L<sup>a</sup>T<sub>e</sub>X</span></dd>
     </dl>
   </div>
 </section>
@@ -96,22 +100,51 @@
     <div>
       <div class="entry-head">
         <h3>Research Assistant</h3>
-        <span class="when">May 2026 – present</span>
+        <span class="when">May 2026 - Present</span>
       </div>
-      <p class="entry-sub">Securitas eX Machina Cybersecurity Research Lab · Advised by Prof. Kostas Solomos</p>
+      <p class="entry-sub">Security and Privacy Lab · Advised by Professor Kostas Solomos</p>
       <p>
-        I'm a research assistant at the newly established Securitas eX Machina (SxM) Cybersecurity Research Lab,
-        affiliated with the Michtom School of Computer Science at Brandeis University. Working with my faculty mentor,
-        Professor Kostas Solomos, I contribute to web and network security research projects.
+        I'm a research assistant in the Security and Privacy Lab,
+        affiliated with the Michtom School of Computer Science at Brandeis University. With my faculty mentor,
+        Professor Kostas Solomos, I study how messaging platforms authenticate the third-party web apps they host.
       </p>
       <p>
-        Lab links:
-        <a href="https://www.brandeis.edu/computer-science/research/index.html" target="_blank" rel="noopener">SxM Lab</a> ·
+        These apps act on a user's identity inside an app users already trust, so any flaw in how that identity is
+        issued, stored, or verified exposes users directly. With no app code to download, static analysis doesn't
+        apply, so I build tools that observe the apps while they run, along with test apps that check how their
+        backends verify a user's identity. This project is my senior honors thesis, and we plan to submit it to a top
+        security conference in 2027. I also present papers at the lab's biweekly reading group.
+      </p>
+      <p>
+        Relevant Lab Links:
+        <a href="https://www.brandeis.edu/computer-science/research/index.html" target="_blank" rel="noopener">Security and Privacy Lab</a> ·
         <a href="https://www.brandeis.edu/computer-science/" target="_blank" rel="noopener">Michtom School of Computer Science</a>
       </p>
-      <img class="lab-image" src="images/logos/Lab.webp" alt="Securitas eX Machina Cybersecurity Research Lab logo" width="1600" height="1200" loading="lazy">
     </div>
   </article>
+</section>
+
+<!-- ── DIRECTIONS ── -->
+<section id="directions" class="wrap section">
+  <h2>Directions</h2>
+  <ul class="directions">
+    <li>
+      <h3>Identity across super-apps</h3>
+      <p>Measurement tools that compare how super-apps issue, store, and verify identity for the third-party code
+      they host, and whether developers adopt the fixes those platforms offer.</p>
+    </li>
+    <li>
+      <h3>Catching credential misuse on the network</h3>
+      <p>A replayed identity credential may look normal to the host but not to the network. I want to test
+      whether signature-based and anomaly-based detection, combined with graph and low-rank traffic models, can catch
+      novel attacks at a false-positive rate low enough to deploy.</p>
+    </li>
+    <li>
+      <h3>Credentials held by AI agents</h3>
+      <p>Most authentication schemes assume a person is behind each login. I want to study how delegation
+      and revocation should work when an AI agent holds a user's credentials and acts autonomously.</p>
+    </li>
+  </ul>
 </section>
 
 <!-- ── FELLOWSHIP ── -->
@@ -120,7 +153,7 @@
   <article class="entry">
     <div class="entry-head">
       <h3>Jerome A. Schiff Undergraduate Research Fellowship</h3>
-      <span class="when">2026 – 2027</span>
+      <span class="when">2026 - 2027</span>
     </div>
     <p class="entry-sub">Fellow · Brandeis University</p>
     <p>
@@ -128,7 +161,7 @@
       year-long independent research and a culminating senior thesis.
     </p>
     <p>
-      The fellowship funds my work in the SxM Lab and the thesis I'm developing out of it.
+      The fellowship funds my work in the Security and Privacy Lab and the thesis I'm developing out of it.
     </p>
   </article>
 </section>
@@ -137,22 +170,21 @@
 <section id="publications" class="wrap section">
   <h2>Papers &amp; Writing</h2>
   <ul class="status-list">
-    <li class="wip"><span>Security &amp; Privacy Assessment of Social Media Apps</span><span class="when">2026 – now</span></li>
-    <li class="wip"><span>Comparative Analysis of Algorithmic Intrusion Detection</span><span class="when">2026 – now</span></li>
+    <li class="wip"><span>Security &amp; Privacy Assessment of Social Media Apps</span><span class="when">2026 - Now</span></li>
+    <li class="wip"><span>Comparative Analysis of Algorithmic Intrusion Detection</span><span class="when">2026 - Now</span></li>
   </ul>
-  <p class="legend"><span class="dot wip"></span><span>in progress</span></p>
 </section>
 
 <!-- ── CONTACT ── -->
 <section id="contact" class="wrap section">
   <h2>Contact</h2>
   <p>
-    Interested in my work, a potential collaboration, or research opportunities? Reach out!
+    Interested in my work, a potential collaboration, or research opportunities? Reach out! <br>
     I read every message and respond promptly.
   </p>
   <div class="contact-links">
     <a class="button primary" data-gated data-reveal="email" role="button" tabindex="0">Email</a>
-    <a class="button" href="https://signal.cameronchase.net" target="_blank" rel="noopener">Signal</a>
+    <a class="button" href="https://signal.cameronchase.net" target="_blank" rel="noopener">PGP / Signal</a>
     <a class="button" href="https://www.linkedin.com/in/cameronschase/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="button" href="https://github.com/cameronschase" target="_blank" rel="noopener">GitHub</a>
   </div>

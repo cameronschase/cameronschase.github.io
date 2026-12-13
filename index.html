@@ -52,7 +52,7 @@
 </script>
 
 <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
-<link rel="stylesheet" href="style.css?v=638bb17e">
+<link rel="stylesheet" href="style.css?v=71eb40df">
 <script src="theme-init.js?v=646000c8"></script>
 </head>
 <body>
@@ -86,21 +86,45 @@
   <div class="intro-body">
     <p class="lead">
       An undergraduate student double majoring in Computer Science and Applied Mathematics,
-      involved in research projects, running a chess club, and being as outdoorsy as possible.
+      involved in research projects, running a chess club, and skiing (weather permitting).
     </p>
-    <p class="note">Looking for Fall 2027 graduate programs. <a href="#contact">Contact me!</a></p>
+    <p class="note">Looking for Fall 2027 Doctoral Programs &rarr; <a href="#contact">Contact Me!</a><br>
+      Computer Science, Focused on Applied Cryptography and Security/Privacy</p>
   </div>
 </section>
 
 <section class="wrap" aria-labelledby="currently-h">
   <div class="currently">
+    <!-- decorative: mountain range + a skier crossing the slope (CSS-animated) -->
+    <svg class="scene" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="range-far" d="M0 160 L0 95 L70 60 L120 80 L190 30 L250 70 L310 45 L380 85 L450 40 L520 75 L590 35 L660 70 L720 50 L800 80 L800 160 Z"/>
+      <path class="snowcap" d="M190 30 L176 40 L184 38 L190 42 L197 38 L205 40 Z"/>
+      <path class="snowcap" d="M450 40 L438 48 L445 46 L451 50 L458 46 L466 48 Z"/>
+      <path class="snowcap" d="M590 35 L574 44 L582 42 L589 46 L597 42 L608 44 Z"/>
+      <path class="range-near" d="M0 160 L0 110 L90 80 L160 105 L240 70 L330 108 L420 82 L510 110 L600 78 L690 104 L800 88 L800 160 Z"/>
+      <path class="slope" d="M0 118 L800 150 L800 160 L0 160 Z"/>
+      <path class="slope-edge" d="M0 118 L800 150"/>
+    </svg>
+    <div class="skier-lane" aria-hidden="true">
+      <div class="skier-track">
+        <svg class="skier" viewBox="0 0 48 36" width="48" height="36" focusable="false">
+          <g class="spray">
+            <circle cx="5" cy="30" r="1.6"/><circle cx="2" cy="26.5" r="1.2"/><circle cx="7.5" cy="26" r="1"/>
+          </g>
+          <path class="ski" d="M6 32.5 L40 32.5 Q45.5 32.5 46.5 28.5"/>
+          <path class="pole" d="M34 16 L14 25"/>
+          <path class="body" d="M22 20 L29.5 25.5 L25 31.5 M22 20 L28.5 11.5 L34 16"/>
+          <circle class="head" cx="31.5" cy="7.5" r="3.4"/>
+        </svg>
+      </div>
+    </div>
     <h2 id="currently-h">Currently</h2>
     <dl class="kv">
-      <dt>Building</dt><dd>a Discord bot rewrite (CyborgCammy v2)</dd>
-      <dt>Reading</dt><dd><i>Chaos: Making a New Science</i></dd>
-      <dt>Playing</dt><dd>Chess Probably</dd>
-      <dt>Listening</dt><dd>Piano Trio No. 1 in B Major, Op. 8</dd>
-      <dt>Last skied</dt><dd>Loon Mountain 3/22 (14 days skied last season)</dd>
+      <dt>Building:</dt><dd>A Probabilistic WebView Crawler</dd>
+      <dt>Reading:</dt><dd><i>Chaos: Making a New Science</i></dd>
+      <dt>Playing:</dt><dd>Chess (Probably)</dd>
+      <dt>Listening:</dt><dd>Piano Trio No. 1 in B Major, Op. 8</dd>
+      <dt>Last Skied:</dt><dd>Loon Mountain 3/22 (14 days skied last season)</dd>
     </dl>
   </div>
 </section>
@@ -111,24 +135,22 @@
   <div class="two-col">
     <div>
       <p>
-        I'm a rising senior at Brandeis pursuing B.S. degrees in <strong>Computer Science</strong>
-        and <strong>Applied Mathematics</strong>. My focuses are cybersecurity, algorithms,
-        and machine learning.
+        I'm a senior at Brandeis pursuing bachelor degrees in <strong>Computer Science</strong>
+        and <strong>Applied Mathematics</strong>. My interests lie at the intersection of web and network security, privacy, and applied cryptography. I am also particularly interested in applying my knowledge to secure deployed systems.
       </p>
       <p>
-        Outside of classes, I run tournaments for the chess club I preside over,
-        edit for the Brandeis Law Journal, go to the gym, play guitar, and spend time hiking/skiing mountains.
+        Outside of classes, I run tournaments for the chess club I preside over, go to the gym, play guitar, and spend time hiking/skiing mountains.
       </p>
     </div>
     <div>
       <dl class="kv">
         <dt>School</dt><dd>Brandeis University</dd>
         <dt>Class</dt><dd>2027</dd>
-        <dt>Majors</dt><dd>Computer Science · Applied Mathematics</dd>
+        <dt>Majors</dt><dd>Computer Science <br> Applied Mathematics </dd>
         <dt>Hometown</dt><dd>Lincoln, MA</dd>
         <dt>Currently</dt><dd>Waltham, MA</dd>
       </dl>
-      <a class="button" data-gated data-href="documents/Cameron Chase Resume (Redacted).pdf" data-download="Cameron Chase Resume (Redacted).pdf" role="button" tabindex="0">Download resume (PDF)</a>
+      <a class="button" data-gated data-href="documents/Cameron Chase Resume (Redacted).pdf" data-download="Cameron Chase Resume (Redacted).pdf" role="button" tabindex="0">Download Resume (PDF)</a>
     </div>
   </div>
 </section>
@@ -140,34 +162,20 @@
   <article class="entry">
     <div class="entry-head">
       <h3>Brandeis University</h3>
-      <span class="when">2023 – present</span>
+      <span class="when">2023 - Present</span>
     </div>
-    <p class="entry-sub">B.S. Computer Science, Applied Mathematics · GPA 3.7</p>
+    <p class="entry-sub">B.S. w/Honors Computer Science, B.S. Applied Mathematics · GPA 3.75</p>
     <dl class="kv">
-      <dt>Awards &amp; honors</dt>
-      <dd>2026–2027 Jerome A. Schiff Undergraduate Research Fellow; Dean's List every semester; Pi Mu Epsilon National Mathematics Honor Society</dd>
-      <dt>CS coursework</dt>
-      <dd>Theory of Computation, Human-Computer Interaction, Algorithms, System &amp; Network Security, Computer Systems (Operating Systems), Discrete Structures, Data Structures &amp; Algorithms, Ethics of Technology, Advanced Techniques in Java, Programming in Python</dd>
-      <dt>Math coursework</dt>
-      <dd>Complex Analysis, Numerical Methods &amp; Big Data, Differential Equations, Mathematical Logic, Proofs, Linear Algebra, Calc I–III</dd>
-      <dt>Spanish (B2–C1)</dt>
+      <dt>Awards &amp; Honors</dt>
+      <dd>2026-2027 Jerome A. Schiff Undergraduate Research Fellow; Dean's List (Every Semester); Pi Mu Epsilon National Mathematics Honor Society</dd>
+      <dt>CS Coursework</dt>
+      <dd>Computer Networking, Information Visualization, Theory of Computation, Human-Computer Interaction, Algorithms, System &amp; Network Security, Computer Systems (Operating Systems), Discrete Structures, Data Structures &amp; Algorithms, Ethics of Technology, Advanced Techniques in Java, Programming in Python, Senior Research</dd>
+      <dt>Math Coursework</dt>
+      <dd>Applied Math, Stochastic Processes, Complex Analysis, Numerical Methods &amp; Big Data, Differential Equations, Mathematical Logic, Proofs, Linear Algebra, Calc I-III</dd>
+      <dt>Spanish (B2-C1)</dt>
       <dd>Advanced Written Communication through Cultural Topics in Spanish; Advanced Oral Communication through Cultural Topics in Spanish; Peoples, Ideas, and Language of the Hispanic World</dd>
       <dt>Toolbox</dt>
-      <dd>Python, Java, C, JavaScript, Node.js, Shell, Git, LaTeX, Fusion 360</dd>
-    </dl>
-  </article>
-
-  <article class="entry">
-    <div class="entry-head">
-      <h3>Lincoln-Sudbury Regional High School</h3>
-      <span class="when">2019 – 2023</span>
-    </div>
-    <p class="entry-sub">AP Scholar · Science Exploration Award · Dollars for Scholars</p>
-    <dl class="kv">
-      <dt>AP classes</dt>
-      <dd>Calculus AB, Physics C, Statistics, Spanish, US History</dd>
-      <dt>Extracurriculars</dt>
-      <dd>Varsity Baseball, Weightlifting, Guitar, PC Building</dd>
+      <dd>Python, Java, JavaScript, TypeScript, C, MATLAB, <span class="latex" role="img" aria-label="LaTeX">L<sup>a</sup>T<sub>e</sub>X</span>, HTML/CSS, Git, Wireshark, Mitmproxy, Nmap, Frida, Chrome DevTools Protocol, Playwright</dd>
     </dl>
   </article>
 </section>
@@ -181,13 +189,14 @@
     <div>
       <div class="entry-head">
         <h3>Research Assistant</h3>
-        <span class="when">May 2026 – present</span>
+        <span class="when">May 2026 - Present</span>
       </div>
-      <p class="entry-sub">Securitas eX Machina Cybersecurity Research Lab, Brandeis University</p>
+      <p class="entry-sub"><a href="https://www.brandeis.edu/computer-science/research/index.html" target="_blank" rel="noopener">Security and Privacy Lab</a>, Brandeis University</p>
       <p>
-        This summer, I will be a research assistant at the newly established Securitas eX Machina Cybersecurity Research Lab affiliated
-        with the Michtom School of Computer Science at Brandeis University. Working with my faculty mentor, Professor <a href="https://kostassolo.com/#students">Kostas Solomos</a>, I will
-        contribute to various web and network security research projects. <a href="research.html">More on my research</a>.
+        I work with Professor <a href="https://kostassolo.com/#students">Kostas Solomos</a> on research in web and network security including investigating the security of the 
+        mini app-in-super app paradigm in which web applications run inside the super app client, with a focus on how they authenticate users, where their data persists on the device, 
+        and what information (particularly PII) is leaked and to what parties. I also contribute to other projects in computer, web, and network security as well as present research papers in a biweekly lab meeting.
+        &rarr; <a href="research.html">Learn More about My Research</a>
       </p>
     </div>
   </article>
@@ -204,11 +213,11 @@
     </li>
     <li>
       <h3><a href="https://github.com/cameronschase/CyborgCammy" target="_blank" rel="noopener">Cyborg Cammy</a></h3>
-      <p>A Discord bot that handles moderation alongside custom, configurable chat commands. Originally a 2025 summer project; revised in January 2026.</p>
+      <p>A Discord bot that handles moderation alongside custom, configurable chat commands.</p>
       <div class="tags">JavaScript · Node.js</div>
     </li>
     <li>
-      <h3><a href="https://github.com/cameronschase/cameronschase.github.io" target="_blank" rel="noopener">This website</a></h3>
+      <h3><a href="https://github.com/cameronschase/cameronschase.github.io" target="_blank" rel="noopener">This Website</a></h3>
       <p>Built by hand to showcase my academic and professional achievements.</p>
       <div class="tags">HTML · CSS · JavaScript</div>
     </li>
@@ -219,39 +228,19 @@
 <section id="extracurriculars" class="wrap section">
   <h2>Activities</h2>
 
-  <article class="entry">
-    <div class="entry-head">
-      <h3><a href="https://linktr.ee/deis.chess" target="_blank" rel="noopener">Deis Chess</a></h3>
-      <span class="when">President</span>
+  <article class="entry with-logo">
+    <img class="entry-logo fill" src="images/logos/DeisChess.webp" alt="Deis Chess logo" width="256" height="256">
+    <div>
+      <div class="entry-head">
+        <h3><a href="https://campusgroups.brandeis.edu/chess/home/" target="_blank" rel="noopener">Deis Chess</a></h3>
+        <span class="when">President</span>
+      </div>
+      <p class="entry-sub">Brandeis Chess Club</p>
+      <p>
+        Preside over two weekly meetings, organize a monthly tournament, and foster a welcoming environment for all students of varying chess skill levels.
+      </p>
+      <p>Treasurer (Spring 2025), Co-President (Fall 2025), President (Spring 2026 - Present)</p>
     </div>
-    <p class="entry-sub">Brandeis Chess Club</p>
-    <p>
-      The official Brandeis Chess Club: two weekly meetings, a monthly tournament,
-      all skill levels welcome.
-    </p>
-    <p>
-      I run the meetings, take attendance, support the rest of the E-Board,
-      and try to keep it a place where someone new can sit down and feel
-      like they belong. Treasurer for two years, Co-President in '25,
-      President ever since.
-    </p>
-  </article>
-
-  <article class="entry">
-    <div class="entry-head">
-      <h3><a href="https://brandeislawjournal.wordpress.com/" target="_blank" rel="noopener">Brandeis Law Journal</a></h3>
-      <span class="when">Editor</span>
-    </div>
-    <p class="entry-sub">Third year as editor</p>
-    <p>
-      The BLJ is built around interpreting legal precedent and applying it to
-      contemporary issues through seasonal publications.
-    </p>
-    <p>
-      I edit pieces, push them through review, and help keep the publication
-      shipping on time each semester.
-      <a href="https://journals.library.brandeis.edu/index.php/blj" target="_blank" rel="noopener">Browse the archive</a>.
-    </p>
   </article>
 </section>
 
@@ -259,12 +248,12 @@
 <section id="goals" class="wrap section">
   <h2>Goals</h2>
   <ul class="status-list">
-    <li class="wip"><span>Make Dean's List every semester at Brandeis</span><span class="when">2023 – now</span></li>
-    <li class="wip"><span>Contribute to web &amp; network security research at the SxM Lab</span><span class="when">2026 – now</span></li>
-    <li><span>Publish a first-author paper out of my research</span><span class="when">2027</span></li>
-    <li><span>Successfully defend my senior thesis</span><span class="when">2027</span></li>
-    <li><span>Graduate with honors with a B.S. in Computer Science + Applied Mathematics</span><span class="when">2027</span></li>
-    <li><span>Pursue a graduate degree in Computer Security, Cybersecurity, Computer Science, or Computer/Electrical Engineering</span><span class="when">Beyond</span></li>
+    <li class="wip"><span>Make Dean's List every semester at Brandeis</span><span class="when">2023 - now</span></li>
+    <li class="wip"><span>Contribute to web &amp; network security research at the Security and Privacy Lab</span><span class="when">2026 - Now</span></li>
+    <li><span>Publish a first-author paper out of my research</span><span class="when">April 2027</span></li>
+    <li><span>Successfully defend my senior thesis</span><span class="when">May 2027</span></li>
+    <li><span>Graduate with honors with a B.S. in Computer Science + Applied Mathematics</span><span class="when"> May 2027</span></li>
+    <li><span>Pursue a PhD in Computer Security, Cybersecurity, Computer Science, or Computer/Electrical Engineering</span><span class="when">Beyond</span></li>
     <li><span>Reach C1 fluency in Spanish</span><span class="when">Ongoing</span></li>
     <li><span>Reach 2000 ELO on Chess.com</span><span class="when">Ongoing</span></li>
   </ul>
@@ -273,17 +262,18 @@
 
 <!-- ── CONTACT ── -->
 <section id="contact" class="wrap section">
-  <h2>Contact</h2>
+  <h2>Contact Me</h2>
   <p>
-    Recruiters, classmates, chess players, fellow skiers: send me a message.
+    Recruiters, classmates, chess players, fellow skiers: send me a message! <br>
     I read every message and respond promptly.
   </p>
   <div class="contact-links">
     <a class="button primary" data-gated data-reveal="email" role="button" tabindex="0">Email</a>
-    <a class="button" href="https://signal.cameronchase.net" target="_blank" rel="noopener">Signal</a>
+    <a class="button" href="https://signal.cameronchase.net" target="_blank" rel="noopener">PGP / Signal</a>
     <a class="button" href="https://www.linkedin.com/in/cameronschase/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="button" href="https://github.com/cameronschase" target="_blank" rel="noopener">GitHub</a>
-    <a class="button" href="https://linktr.ee/cameronchase" target="_blank" rel="noopener">Linktree</a>
+    <a class="button" href="https://linktr.ee/cameronchase" target="_blank" rel="noopener">LinkTree</a>
+    <a class="button" href="https://www.chess.com/member/bearfromcamelot" target="_blank" rel="noopener">Chess.com (1800 ELO)</a>
   </div>
   <p class="signal-note">For anything sensitive, message me on Signal. It's end-to-end encrypted and doesn't need my phone number.</p>
 </section>
@@ -292,8 +282,8 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; 2026 Cameron Chase · Built by hand in HTML + CSS</span>
-    <a href="#">Back to top</a>
+    <span>&copy; 2026 Cameron Chase</span>
+    <a href="#">Back to Top</a>
   </div>
 </footer>
 
