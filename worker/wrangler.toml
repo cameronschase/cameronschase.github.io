@@ -9,6 +9,8 @@ routes = [
   # Signal/PGP contact page (separate GitHub Pages repo): headers only;
   # nothing there calls the email API.
   { pattern = "signal.cameronchase.net/*", zone_name = "cameronchase.net" },
+  # Payments page (separate GitHub Pages repo): headers only.
+  { pattern = "payments.cameronchase.net/*", zone_name = "cameronchase.net" },
 ]
 
 [vars]
